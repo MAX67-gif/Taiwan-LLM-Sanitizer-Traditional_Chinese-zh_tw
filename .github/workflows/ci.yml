@@ -166,6 +166,40 @@ jobs:
           assert not any(k in obj for k in ('filenames','paths','source_sha256','source_text'))
           print('R213_TWO_REAL_PUBLIC_FIXTURES_COMPOSITE_PASS')
           PY_R213
+      - name: R214 batch action TDD adversarial boundaries and exact local outputs
+        run: node --test research/comparison/r173/action_r214/test_batch_r214.js
+      - name: R214 invoke real reusable composite Action across two original public Markdown files
+        id: r214_smoke
+        uses: ./research/comparison/r173/action_r214
+        with:
+          files: |
+            research/comparison/r173/fixtures_first_task.md
+            research/comparison/r175/fixture_native_original.md
+          strict: 'false'
+          report: ${{ runner.temp }}/tls-r214-batch-public-fixtures.json
+      - name: R214 check real action report, provenance-free metadata and no automatic edit
+        env:
+          R214_REPORT: ${{ steps.r214_smoke.outputs.report_path }}
+          R214_COUNT: ${{ steps.r214_smoke.outputs.input_files }}
+          R214_STATUS: ${{ steps.r214_smoke.outputs.status }}
+          R214_STRICT: ${{ steps.r214_smoke.outputs.exit_code }}
+        run: |
+          python - <<'PY_R214'
+          import json,os,pathlib
+          path=pathlib.Path(os.environ['R214_REPORT'])
+          assert path.parent==pathlib.Path(os.environ['RUNNER_TEMP']) and path.is_file()
+          obj=json.loads(path.read_text(encoding='utf-8'))
+          assert obj['schema']=='tls.r214.batch-wording-audit.v1'
+          assert obj['input_files']==2 and os.environ['R214_COUNT']=='2'
+          assert obj['status']==os.environ['R214_STATUS']
+          assert os.environ['R214_STRICT']=='0'
+          assert obj['approval']=='NONE' and obj['auto_apply'] is False
+          assert obj['network_requested'] is False and obj['contains_source_text'] is False
+          assert obj['contains_file_names'] is False and obj['linguistic_quality_verified'] is False
+          assert [z['ordinal'] for z in obj['file_summaries']]==[1,2]
+          assert not any(k in obj for k in ('filenames','paths','source_sha256','source_text'))
+          print('R214_TWO_REAL_PUBLIC_FIXTURES_COMPOSITE_PASS')
+          PY_R214
       - name: R212 reusable no-auto-apply GitHub Action and path escape adversarial TDD
         run: node --test research/comparison/r173/action_r212/test_runner_r212.js
       - name: R212 GitHub composite Action native self-hosted smoke (no Release)
