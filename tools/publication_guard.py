@@ -150,6 +150,10 @@ PUBLIC_R173_RESEARCH={
     "research/comparison/r173/action_r213/batch_r213.js",
     "research/comparison/r173/action_r213/test_batch_r213.js",
     "research/comparison/r173/R213_BATCH_ACTION_GUIDE.md",
+    "research/comparison/r173/action_r214/action.yml",
+    "research/comparison/r173/action_r214/batch_r214.js",
+    "research/comparison/r173/action_r214/test_batch_r214.js",
+    "research/comparison/r173/R214_SNAPSHOT_ACTION_GUIDE.md",
 
 }
 PUBLIC_R175_RESEARCH={
