@@ -160,6 +160,9 @@ PUBLIC_R173_RESEARCH={
     "research/comparison/r173/delta_r216/delta_r216.js",
     "research/comparison/r173/delta_r216/test_delta_r216.js",
     "research/comparison/r173/R216_COMMITTED_DELTA_GUIDE.md",
+    "research/comparison/r173/anchor_r217/anchor_r217.js",
+    "research/comparison/r173/anchor_r217/test_anchor_r217.js",
+    "research/comparison/r173/R217_EXACT_ANCHOR_GUIDE.md",
 
 }
 PUBLIC_R175_RESEARCH={

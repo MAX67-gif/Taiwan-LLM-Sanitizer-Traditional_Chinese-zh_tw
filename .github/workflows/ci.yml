@@ -166,6 +166,8 @@ jobs:
           assert not any(k in obj for k in ('filenames','paths','source_sha256','source_text'))
           print('R213_TWO_REAL_PUBLIC_FIXTURES_COMPOSITE_PASS')
           PY_R213
+      - name: R217 exact unique-line anchors and ambiguous finding counterexamples
+        run: node --test research/comparison/r173/anchor_r217/test_anchor_r217.js
       - name: R216 compare real local committed snapshots and negative controls
         run: node --test research/comparison/r173/delta_r216/test_delta_r216.js
       - name: R215 fixed Git commit review and source boundary tests
