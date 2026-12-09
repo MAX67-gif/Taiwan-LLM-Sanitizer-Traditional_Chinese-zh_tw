@@ -157,6 +157,9 @@ PUBLIC_R173_RESEARCH={
     "research/comparison/r173/commit_r215/commit_r215.js",
     "research/comparison/r173/commit_r215/test_commit_r215.js",
     "research/comparison/r173/R215_COMMITTED_REVIEW_GUIDE.md",
+    "research/comparison/r173/delta_r216/delta_r216.js",
+    "research/comparison/r173/delta_r216/test_delta_r216.js",
+    "research/comparison/r173/R216_COMMITTED_DELTA_GUIDE.md",
 
 }
 PUBLIC_R175_RESEARCH={
