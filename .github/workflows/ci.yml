@@ -166,6 +166,29 @@ jobs:
           assert not any(k in obj for k in ('filenames','paths','source_sha256','source_text'))
           print('R213_TWO_REAL_PUBLIC_FIXTURES_COMPOSITE_PASS')
           PY_R213
+      - name: R215 fixed Git commit review and source boundary tests
+        run: node --test research/comparison/r173/commit_r215/test_commit_r215.js
+      - name: R215 real committed two-document CLI smoke and independent metadata check
+        run: |
+          export TLS_R215_COMMIT="$(git rev-parse HEAD)"
+          export TLS_R215_FILES=$'research/comparison/r173/fixtures_first_task.md\nresearch/comparison/r175/fixture_native_original.md'
+          export TLS_R215_STRICT=false
+          report=$(mktemp "$RUNNER_TEMP/tls-r215-report.XXXXXXXX")
+          node research/comparison/r173/commit_r215/commit_r215.js > "$report"
+          python - "$report" <<'PY_R215'
+          import json,sys,pathlib
+          data=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding='utf-8'))
+          assert data['schema']=='tls.r215.committed-wording-audit.v1'
+          assert data['source_mode']=='COMMITTED_GIT_TREE' and data['working_tree_ignored'] is True
+          assert data['input_files']==2 and data['exit_code']==0
+          assert [x['ordinal'] for x in data['file_summaries']]==[1,2]
+          for key in ('contains_source_text','contains_file_names','contains_source_hashes','contains_replacement_text','auto_apply','network_requested','full_document_certified','external_adoption_verified'):
+              assert data[key] is False
+          assert 'commit' not in data and 'commit_sha' not in data
+          print('R215_TWO_COMMITTED_PUBLIC_FIXTURES_PASS')
+          PY_R215
+          git diff --exit-code --
+          git diff --cached --exit-code --
       - name: R214 batch action TDD adversarial boundaries and exact local outputs
         run: node --test research/comparison/r173/action_r214/test_batch_r214.js
       - name: R214 invoke real reusable composite Action across two original public Markdown files
