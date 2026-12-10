@@ -163,6 +163,12 @@ PUBLIC_R173_RESEARCH={
     "research/comparison/r173/anchor_r217/anchor_r217.js",
     "research/comparison/r173/anchor_r217/test_anchor_r217.js",
     "research/comparison/r173/R217_EXACT_ANCHOR_GUIDE.md",
+    "research/comparison/r173/desk_r218/desk_r218.js",
+    "research/comparison/r173/desk_r218/desk_ui_r218.js",
+    "research/comparison/r173/desk_r218/build_desk_r218.js",
+    "research/comparison/r173/desk_r218/test_desk_r218.js",
+    "research/comparison/r173/desk_r218/test_desk_browser_r218.py",
+    "research/comparison/r173/R218_LOCAL_REVIEW_DESK_GUIDE.md",
 
 }
 PUBLIC_R175_RESEARCH={

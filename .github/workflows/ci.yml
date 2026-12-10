@@ -166,6 +166,12 @@ jobs:
           assert not any(k in obj for k in ('filenames','paths','source_sha256','source_text'))
           print('R213_TWO_REAL_PUBLIC_FIXTURES_COMPOSITE_PASS')
           PY_R213
+      - name: R218 local comparison desk core and standalone artifact parity
+        run: |
+          node research/comparison/r173/desk_r218/build_desk_r218.js --build
+          node research/comparison/r173/desk_r218/build_desk_r218.js --check
+          node --test research/comparison/r173/desk_r218/test_desk_r218.js
+          python -m py_compile research/comparison/r173/desk_r218/test_desk_browser_r218.py
       - name: R217 exact unique-line anchors and ambiguous finding counterexamples
         run: node --test research/comparison/r173/anchor_r217/test_anchor_r217.js
       - name: R216 compare real local committed snapshots and negative controls
@@ -628,6 +634,17 @@ jobs:
         with:
           name: TLS_R210_LOCAL_FEEDBACK_AUDIT_NOT_RELEASED
           path: research/comparison/r173/TW_Feedback_Audit_R210_20261124.html
+          if-no-files-found: error
+          retention-days: 7
+      - name: R218 local comparison desk native Chromium evidence and consent checks
+        run: |
+          node research/comparison/r173/desk_r218/build_desk_r218.js --build
+          python research/comparison/r173/desk_r218/test_desk_browser_r218.py
+      - name: Upload R218 local comparison desk (NOT RELEASED)
+        uses: actions/upload-artifact@v4
+        with:
+          name: TLS_R218_LOCAL_REVIEW_DESK_NOT_RELEASED
+          path: research/comparison/r173/desk_r218/TW_Review_Desk_R218_20261210.html
           if-no-files-found: error
           retention-days: 7
       - name: Test R17.2 real Chromium offline selection and download
