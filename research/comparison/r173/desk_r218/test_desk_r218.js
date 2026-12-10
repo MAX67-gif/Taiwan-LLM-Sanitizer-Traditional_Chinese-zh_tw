@@ -1,0 +1,16 @@
+'use strict';
+const {test}=require('node:test'),a=require('node:assert/strict');
+const D=require('./desk_r218.js'),B=require('./build_desk_r218.js');
+const ui='介面 menu。',food='餐廳 menu。',clean='No registered terms here.';
+const run=(base,head)=>D.compare(base,head);
+const n=(r,k)=>r.rows.filter(x=>x.kind===k).length;
+test('equal counts but different context are separate local review cards',async()=>{const r=await run(ui,food);a.equal(r.base_count,1);a.equal(r.head_count,1);a.equal(n(r,'BASE_ONLY'),1);a.equal(n(r,'HEAD_ONLY'),1);a.equal(r.attention,true);a.equal(r.identity_verified,false);});
+test('unique exact anchor moves across lines without claiming identity',async()=>{const r=await run(ui+'\n'+food,clean+'\r\n'+ui+'\r\n'+food);a.equal(n(r,'EXACT'),2);a.equal(r.rows[0].base.line,1);a.equal(r.rows[0].head.line,2);a.equal(r.attention,false);a.equal(r.head_count,2);});
+test('repeated raw lines including fenced text remain ambiguous',async()=>{const r=await run(ui+'\n\n```text\n'+ui+'\n```',ui);a.equal(n(r,'AMBIGUOUS'),2);a.equal(n(r,'EXACT'),0);a(r.attention);});
+test('one to many and repeated both sides never invent pairing',async()=>{for(const [x,y] of [[ui,ui+'\n'+ui],[ui+'\n'+ui,ui+'\n'+ui]]){const r=await run(x,y);a.equal(n(r,'EXACT'),0);a.equal(n(r,'AMBIGUOUS'),r.base_count+r.head_count);}});
+test('partial scan does not pair or classify absence as new or fixed',async()=>{const r=await run(ui,'menu '.repeat(125));a(r.partial);a(r.head_omitted>0);a(r.rows.every(x=>x.kind==='PARTIAL'));a(r.attention);});
+test('protected code and templates not editable findings; empty findings not certification',async()=>{const r=await run('```text\n'+ui+'\n```',clean);a.equal(r.rows.length,0);a.equal(r.identity_verified,false);a.equal(r.attention,false);});
+test('UTF16 offset and length round trip with emoji prefix',async()=>{const r=await run('😀 '+ui,'😀 '+ui);const x=r.rows[0].base;a.equal(x.column,7);a.equal(x.length,4);a.equal(x.excerpt.slice(x.mark_start,x.mark_end),'menu');});
+test('bounded excerpts and counts reconcile; results are deeply frozen',async()=>{const r=await run('x'.repeat(400)+' '+ui,ui);for(const x of r.rows)for(const side of ['base','head'])if(x[side])a(x[side].excerpt.length<=244);a.equal(r.rows.filter(x=>x.base).length,r.base_count);a.equal(r.rows.filter(x=>x.head).length,r.head_count);a(Object.isFrozen(r.rows));});
+test('reject invalid source, oversized UTF8 and structured JSON',async()=>{for(const bad of ['', 'a\0b','\ud800','界'.repeat(22000),'{"menu":"x"}'])await a.rejects(run(bad,ui));});
+test('standalone deterministic builder preserves locked engine, consent and CSP',()=>{const x=B.build();a.equal(x,B.build());a(x.includes("connect-src 'none'"));a(x.includes('TLSReviewDeskR218'));a(x.includes('id="consent"'));a(!x.includes('__TLS_R218_'));});
